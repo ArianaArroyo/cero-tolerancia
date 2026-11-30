@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cero Tolerancia | Protocolo de Género BUAP</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome para iconografía institucional y accesible -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Configuración de colores institucionales BUAP y tipografía -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        buap: {
+                            navy: '#003B5C',      // Azul Marino Institucional BUAP
+                            dark: '#00263D',      // Azul Profundo para contraste
+                            cyan: '#00B5E2',      // Azul Cian Institucional BUAP
+                            light: '#E6F7FC',     // Cian muy claro para fondos suaves
+                            purple: '#6B21A8',    // Acento de igualdad y perspectiva de género
+                            purpleLight: '#F3E8FF'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos personalizados complementarios */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC;
+            color: #1E293B;
+        }
+        .hero-pattern {
+            background-color: #003B5C;
+            background-image: radial-gradient(rgba(0, 181, 226, 0.18) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+        }
+        /* Animación sutil para alertas y tarjetas */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-buap-cyan selection:text-white">
+
+    <!-- Barra Superior de Emergencia y Salida Rápida -->
+    <div class="bg-buap-dark text-white text-xs sm:text-sm py-2 px-4 border-b border-buap-cyan/30 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+                <span class="inline-block w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
+                <span class="font-medium">Crisis Emocional DAU (Lun-Dom 9:00 a 21:00 hrs):</span>
+                <a href="tel:2223448905" class="font-bold text-buap-cyan hover:underline">2223 44 89 05</a>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="https://aplicaciones.buap.mx/denuncias-defensoria/" target="_blank" rel="noopener noreferrer" class="hidden md:inline-flex items-center gap-1 bg-buap-cyan text-buap-dark font-bold px-3 py-1 rounded-full text-xs hover:bg-white transition">
+                    <i class="fa-solid fa-file-shield"></i> Denuncia en Línea DDU
+                </a>
+                <!-- Botón de Salida Rápida por seguridad de la persona usuaria -->
+                <button onclick="quickExit()" title="Cierra o redirige inmediatamente a Google por seguridad" class="bg-red-600 hover:bg-red-700 text-white font-semibold px-3 py-1 rounded-full text-xs flex items-center gap-1.5 transition shadow-sm cursor-pointer">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i> Salida Rápida
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Encabezado Institucional BUAP -->
+    <header class="bg-white shadow-sm border-b border-slate-200 sticky top-9 sm:top-10 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 sm:h-20">
+                <!-- Identidad Institucional -->
+                <div class="flex items-center gap-3 sm:gap-4">
+                    <!-- Emblema SVG Institucional Estilizado -->
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-buap-navy flex items-center justify-center text-white shadow-md shrink-0 border-2 border-buap-cyan">
+                        <svg class="w-7 h-7 text-buap-cyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4" stroke="#ffffff" stroke-width="2.2"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-extrabold text-lg sm:text-xl tracking-tight text-buap-navy">BUAP</span>
+                            <span class="hidden sm:inline-block text-slate-300">|</span>
+                            <span class="hidden sm:inline-block text-xs font-bold uppercase tracking-wider text-buap-cyan bg-buap-navy px-2.5 py-0.5 rounded-full">Cero Tolerancia</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-600 font-medium leading-tight">Protocolo de Género • Actualización Gaceta No. 290</p>
+                    </div>
+                </div>
+
+                <!-- Navegación Desktop -->
+                <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-700">
+                    <a href="#identificador" class="hover:text-buap-cyan transition">Identificador de Conductas</a>
+                    <a href="#ruta-atencion" class="hover:text-buap-cyan transition">Ruta de Atención</a>
+                    <a href="#simulador" class="hover:text-buap-cyan transition">Orientación Rápida</a>
+                    <a href="#directorio" class="hover:text-buap-cyan transition">Directorio Oficial</a>
+                    <a href="#pre-orientacion" class="bg-buap-navy hover:bg-buap-dark text-white px-4 py-2.5 rounded-xl transition shadow-sm">
+                        Preparar Reporte
+                    </a>
+                </nav>
+
+                <!-- Botón Menú Móvil -->
+                <button id="mobile-menu-btn" class="lg:hidden p-2.5 rounded-xl text-buap-navy hover:bg-slate-100 focus:outline-none" aria-label="Abrir menú">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú Desplegable Móvil -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 pt-2 pb-5 space-y-2 shadow-lg">
+            <a href="#identificador" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-buap-light hover:text-buap-navy">Identificador de Conductas</a>
+            <a href="#ruta-atencion" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-buap-light hover:text-buap-navy">Ruta de Atención</a>
+            <a href="#simulador" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-buap-light hover:text-buap-navy">Simulador de Orientación</a>
+            <a href="#directorio" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-buap-light hover:text-buap-navy">Directorio Oficial BUAP</a>
+            <a href="#pre-orientacion" class="block px-3 py-2.5 rounded-xl text-base font-semibold bg-buap-navy text-white text-center mt-2">Preparar Narrativa Confidencial</a>
+        </div>
+    </header>
+
+    <!-- Sección Hero / Portada Institucional -->
+    <section class="hero-pattern text-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Sello Cero Tolerancia -->
+                    <div class="inline-flex items-center gap-2.5 bg-white/10 border border-buap-cyan/40 backdrop-blur-sm px-4 py-2 rounded-full">
+                        <span class="bg-buap-cyan text-buap-dark text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase">Cero Tolerancia</span>
+                        <span class="text-xs sm:text-sm text-buap-light font-medium">Gaceta Universidad BUAP No. 290 • Marzo 2024</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+                        Protocolo para la Prevención y Atención de la <span class="text-buap-cyan">Discriminación y Violencia de Género</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl">
+                        "Ni un paso atrás" en la construcción de una cultura de paz e igualdad sustantiva. Conoce tus derechos universitarios, identifica conductas de riesgo y accede de forma gratuita, confidencial y sin revictimización a las rutas institucionales de acompañamiento.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+                        <a href="#simulador" class="inline-flex items-center justify-center gap-2 bg-buap-cyan hover:bg-sky-400 text-buap-dark font-bold px-6 py-3.5 rounded-xl shadow-lg transition text-center">
+                            <i class="fa-solid fa-compass"></i> ¿Qué hacer si vivo o presencio violencia?
+                        </a>
+                        <a href="#ruta-atencion" class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/30 font-semibold px-6 py-3.5 rounded-xl transition text-center">
+                            <i class="fa-solid fa-route"></i> Ver Ruta de Atención
+                        </a>
+                    </div>
+
+                    <!-- Principios Rectores (Capítulo I, Art. 4) -->
+                    <div class="pt-4 border-t border-white/15">
+                        <p class="text-xs uppercase tracking-wider text-buap-cyan font-bold mb-2.5">Principios rectores de aplicación:</p>
+                        <div class="flex flex-wrap gap-2 text-xs">
+                            <span class="bg-buap-dark/80 border border-white/15 px-3 py-1 rounded-full">No Revictimización</span>
+                            <span class="bg-buap-dark/80 border border-white/15 px-3 py-1 rounded-full">Confidencialidad (LPDPEP)</span>
+                            <span class="bg-buap-dark/80 border border-white/15 px-3 py-1 rounded-full">Gratuidad</span>
+                            <span class="bg-buap-dark/80 border border-white/15 px-3 py-1 rounded-full">Perspectiva de Género</span>
+                            <span class="bg-buap-dark/80 border border-white/15 px-3 py-1 rounded-full">Interseccionalidad</span>
+                            <span class="bg-buap-dark/80 border border-white/15 px-3 py-1 rounded-full">Pro Persona</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta Resumen de Actualización 2024 -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white text-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xl border-t-4 border-buap-cyan space-y-5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-wider text-buap-navy bg-buap-light px-3 py-1 rounded-full">Novedades Actualización 2024</span>
+                            <i class="fa-solid fa-scale-balanced text-2xl text-buap-cyan"></i>
+                        </div>
+                        <h2 class="text-xl font-bold text-buap-navy">¿Qué incorpora este Protocolo?</h2>
+                        <ul class="space-y-3 text-sm text-slate-600">
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-buap-cyan mt-1"></i>
+                                <span><strong>Nuevos tipos de violencia:</strong> Se integran explícitamente la <em>violencia ácida</em> y la <em>violencia vicaria</em> (por interpósita persona).</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-buap-cyan mt-1"></i>
+                                <span><strong>Nuevas modalidades:</strong> Violencia mediática, obstétrica, política, digital (ciberacoso) y violencia en el noviazgo.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-buap-cyan mt-1"></i>
+                                <span><strong>Primeros auxilios psicológicos:</strong> Atención inmediata y gratuita a través de DAU y DIIGE sin necesidad de denuncia previa.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-buap-cyan mt-1"></i>
+                                <span><strong>Resolución en 30 días hábiles:</strong> Procedimiento formal claro ante la Oficina de la Abogada General (OAG).</span>
+                            </li>
+                        </ul>
+                        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-xs text-slate-500 flex items-center gap-2.5">
+                            <i class="fa-solid fa-shield-halved text-buap-navy text-base"></i>
+                            <span>Aplica a alumnado, personal académico, no académico, funcionariado y personas externas en espacios físicos o digitales de la BUAP.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 2: Identificador Interactivo de Conductas y Modalidades de Violencia -->
+    <section id="identificador" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-10 space-y-3">
+            <span class="text-xs font-bold uppercase tracking-widest text-buap-cyan bg-buap-navy px-3 py-1 rounded-full">Capítulo III y Anexos del Protocolo</span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-buap-navy">Identificador Interactivo de Conductas y Modalidades</h2>
+            <p class="text-slate-600 text-sm sm:text-base">
+                Reconocer las conductas que normalizan la discriminación y la violencia es el primer paso para erradicarlas. Filtra por categoría o busca palabras clave para consultar qué establece el Protocolo BUAP.
+            </p>
+        </div>
+
+        <!-- Buscador y Filtros -->
+        <div class="bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-slate-200 mb-8 space-y-4">
+            <div class="relative">
+                <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                <input 
+                    type="text" 
+                    id="conduct-search" 
+                    placeholder="Buscar conducta o modalidad (ej. ciberacoso, calificación, vicaria, ácida, noviazgo, piropos, docente...)" 
+                    class="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-300 focus:border-buap-cyan focus:ring-2 focus:ring-buap-cyan/20 outline-none text-sm transition"
+                >
+            </div>
+
+            <!-- Botones de Filtro -->
+            <div class="flex flex-wrap gap-2" id="category-filters">
+                <button data-filter="all" class="filter-btn active bg-buap-navy text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">
+                    Todas las categorías
+                </button>
+                <button data-filter="verbal" class="filter-btn bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">
+                    <i class="fa-solid fa-comment-slash mr-1 text-buap-cyan"></i> Verbal
+                </button>
+                <button data-filter="no-verbal" class="filter-btn bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">
+                    <i class="fa-solid fa-eye-slash mr-1 text-buap-cyan"></i> No Verbal
+                </button>
+                <button data-filter="fisica" class="filter-btn bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">
+                    <i class="fa-solid fa-hand-paper mr-1 text-buap-cyan"></i> Física
+                </button>
+                <button data-filter="digital" class="filter-btn bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">
+                    <i class="fa-solid fa-mobile-screen mr-1 text-buap-cyan"></i> Digital / Ciberacoso
+                </button>
+                <button data-filter="modalidades" class="filter-btn bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">
+                    <i class="fa-solid fa-layer-group mr-1 text-buap-purple"></i> Modalidades y Tipos 2024
+                </button>
+            </div>
+        </div>
+
+        <!-- Contenedor de Tarjetas de Conductas -->
+        <div id="conducts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Las tarjetas se renderizan dinámicamente con JavaScript -->
+        </div>
+
+        <!-- Mensaje cuando no hay resultados -->
+        <div id="no-results" class="hidden text-center py-12 bg-white rounded-2xl border border-slate-200">
+            <i class="fa-solid fa-circle-info text-3xl text-buap-cyan mb-2"></i>
+            <p class="text-slate-700 font-semibold">No se encontraron conductas con ese término de búsqueda.</p>
+            <button onclick="resetFilters()" class="mt-3 text-sm text-buap-navy font-bold underline cursor-pointer">Mostrar todas las conductas</button>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 3: Ruta de Atención Paso a Paso -->
+    <section id="ruta-atencion" class="py-16 sm:py-20 bg-white border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+                <span class="text-xs font-bold uppercase tracking-widest text-buap-navy bg-buap-light px-3 py-1 rounded-full">Capítulos V, VI, VII y VIII</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-buap-navy">Ruta de Atención Institucional Paso a Paso</h2>
+                <p class="text-slate-600 text-sm sm:text-base">
+                    Diseñada para evitar la victimización secundaria y brindar apoyo inmediato. Conoce qué instancias intervienen y cuáles son los plazos oficiales.
+                </p>
+            </div>
+
+            <!-- Línea de Tiempo / Pasos Interactivos -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Paso 1 -->
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 hover:border-buap-cyan transition relative flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-10 h-10 rounded-xl bg-buap-navy text-white font-extrabold flex items-center justify-center text-lg">1</span>
+                            <span class="text-xs font-bold text-buap-cyan uppercase">Primer Contacto</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-buap-navy mb-2">Acercamiento y Escucha</h3>
+                        <p class="text-sm text-slate-600 mb-4">
+                            Si vives o conoces un hecho de violencia o discriminación, acude a cualquiera de las instancias de primer contacto:
+                        </p>
+                        <ul class="text-xs text-slate-700 space-y-1.5 font-medium bg-white p-3 rounded-xl border border-slate-200">
+                            <li>• <strong>Unidades de Género (UG)</strong> en tu Facultad/Preparatoria</li>
+                            <li>• <strong>DAU</strong> (Acompañamiento Universitario)</li>
+                            <li>• <strong>DIIGE</strong> (Igualdad de Género)</li>
+                            <li>• <strong>DDU</strong> (Defensoría) o <strong>OAG</strong></li>
+                        </ul>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-200 text-xs text-slate-500">
+                        <i class="fa-solid fa-lock text-buap-navy mr-1"></i> Atención confidencial y gratuita.
+                    </div>
+                </div>
+
+                <!-- Paso 2 -->
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 hover:border-buap-cyan transition relative flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-10 h-10 rounded-xl bg-buap-navy text-white font-extrabold flex items-center justify-center text-lg">2</span>
+                            <span class="text-xs font-bold text-buap-cyan uppercase">Contención</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-buap-navy mb-2">Primeros Auxilios Psicológicos</h3>
+                        <p class="text-sm text-slate-600 mb-4">
+                            Antes o durante el proceso, puedes solicitar apoyo emocional y orientación jurídica inmediata.
+                        </p>
+                        <div class="text-xs text-slate-700 space-y-2 bg-white p-3 rounded-xl border border-slate-200">
+                            <p><strong>Crisis emocional:</strong> DAU y DIIGE brindan contención psicológica inmediata.</p>
+                            <p><strong>Canalización médica:</strong> Alumnado (IMSS) y personal (HUP / seguridad social).</p>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-200 text-xs text-slate-500">
+                        <i class="fa-solid fa-heart-pulse text-rose-600 mr-1"></i> No es obligatorio denunciar para recibir apoyo emocional.
+                    </div>
+                </div>
+
+                <!-- Paso 3 -->
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 hover:border-buap-cyan transition relative flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-10 h-10 rounded-xl bg-buap-navy text-white font-extrabold flex items-center justify-center text-lg">3</span>
+                            <span class="text-xs font-bold text-buap-cyan uppercase">Formalización</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-buap-navy mb-2">Queja o Denuncia Formal</h3>
+                        <p class="text-sm text-slate-600 mb-4">
+                            Se presenta ante la autoridad competente según la naturaleza del caso:
+                        </p>
+                        <div class="text-xs text-slate-700 space-y-2 bg-white p-3 rounded-xl border border-slate-200">
+                            <p><strong>Violencia de Género:</strong> Exclusivamente ante la <strong>Oficina de la Abogada General (OAG)</strong>.</p>
+                            <p><strong>Discriminación / Derechos Univ.:</strong> Ante la <strong>Defensoría (DDU)</strong> o la OAG.</p>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-200 text-xs text-slate-500">
+                        <i class="fa-solid fa-universal-access text-buap-navy mr-1"></i> Accesible en LSM, oral, escrita o digital.
+                    </div>
+                </div>
+
+                <!-- Paso 4 -->
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 hover:border-buap-cyan transition relative flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-10 h-10 rounded-xl bg-buap-cyan text-buap-dark font-extrabold flex items-center justify-center text-lg">4</span>
+                            <span class="text-xs font-bold text-buap-navy uppercase">Investigación y Fallo</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-buap-navy mb-2">Protección y Resolución</h3>
+                        <p class="text-sm text-slate-600 mb-4">
+                            Tras la ratificación de la víctima, se activan garantías procesales y medidas urgentes:
+                        </p>
+                        <ul class="text-xs text-slate-700 space-y-1.5 bg-white p-3 rounded-xl border border-slate-200">
+                            <li>• <strong>Medidas de protección:</strong> Acompañamiento DASU y salvaguarda académica/laboral.</li>
+                            <li>• <strong>Derecho de audiencia:</strong> 3 días hábiles para pruebas de la persona señalada.</li>
+                            <li>• <strong>Resolución OAG:</strong> En un término de <strong>30 días hábiles</strong>.</li>
+                        </ul>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-200 text-xs text-slate-500">
+                        <i class="fa-solid fa-gavel text-buap-navy mr-1"></i> Sanciones hasta expulsión o rescisión laboral.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nota Importante sobre Mecanismos Alternativos vs Violencia de Género -->
+            <div class="mt-10 bg-buap-light border-l-4 border-buap-navy p-5 rounded-r-2xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                <div class="space-y-1">
+                    <h4 class="font-bold text-buap-navy text-sm sm:text-base flex items-center gap-2">
+                        <i class="fa-solid fa-triangle-exclamation text-buap-cyan"></i> Importante: No mediación en Violencia de Género
+                    </h4>
+                    <p class="text-xs sm:text-sm text-slate-700">
+                        De acuerdo con el Capítulo V y VIII del Protocolo, los mecanismos alternativos de solución de conflictos (mediación/conciliación) <strong>únicamente</strong> proceden en casos de discriminación donde no exista violencia física, sexual o apariencia de delito, y siempre por voluntad expresa de la persona afectada. <strong>La violencia de género no es mediable.</strong>
+                    </p>
+                </div>
+                <button onclick="toggleSanctionsModal()" class="shrink-0 bg-buap-navy hover:bg-buap-dark text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl transition cursor-pointer">
+                    Ver Catálogo de Sanciones
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 4: Simulador Interactivo de Orientación Rápida -->
+    <section id="simulador" class="py-16 sm:py-20 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-buap-navy text-white rounded-3xl p-6 sm:p-10 shadow-xl relative overflow-hidden">
+            <div class="relative z-10">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                    <span class="bg-buap-cyan text-buap-dark text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
+                        Asistente Interactivo
+                    </span>
+                    <button onclick="resetSimulator()" class="text-xs text-buap-light hover:text-white underline cursor-pointer">
+                        <i class="fa-solid fa-rotate-left mr-1"></i> Reiniciar consulta
+                    </button>
+                </div>
+
+                <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">¿Qué hacer si presencio o vivo una situación?</h2>
+                <p class="text-slate-200 text-sm sm:text-base mb-8">
+                    Responde 3 breves preguntas para recibir una guía personalizada sobre a qué instancia acudir, qué medidas de protección puedes solicitar y los enlaces directos.
+                </p>
+
+                <!-- Contenedor Dinámico del Simulador -->
+                <div id="simulator-box" class="bg-white text-slate-800 rounded-2xl p-6 sm:p-8 shadow-lg">
+                    <!-- Paso actual renderizado por JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 5: Formulario de Pre-Orientación Confidencial y Generador de Narrativa -->
+    <section id="pre-orientacion" class="py-16 sm:py-20 bg-slate-100 border-t border-slate-200">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-10 space-y-3">
+                <span class="text-xs font-bold uppercase tracking-widest text-buap-cyan bg-buap-navy px-3 py-1 rounded-full">Anexo 3 del Protocolo</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-buap-navy">Asistente Confidencial de Pre-Orientación</h2>
+                <p class="text-slate-600 text-sm sm:text-base">
+                    Esta herramienta funciona <strong>100% localmente en tu navegador</strong> (no envía ni almacena datos en servidores externos). Te ayuda a estructurar la información requerida en el Formato Oficial del Anexo 3 para presentarla ante la OAG, DDU o tu Unidad de Género.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Formulario -->
+                <form id="pre-report-form" class="lg:col-span-7 bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-200 space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-700 mb-1.5">Tu rol en el reporte *</label>
+                            <select id="rep-role" class="w-full p-3 rounded-xl border border-slate-300 text-sm focus:border-buap-cyan outline-none">
+                                <option value="Persona directamente afectada (Víctima)">Persona directamente afectada</option>
+                                <option value="Persona conocedora de los hechos (Testigo)">Persona conocedora de los hechos</option>
+                                <option value="Familiar o persona tutora">Familiar o persona tutora</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-700 mb-1.5">Sector al que perteneces *</label>
+                            <select id="rep-sector" class="w-full p-3 rounded-xl border border-slate-300 text-sm focus:border-buap-cyan outline-none">
+                                <option value="Alumnado">Alumnado</option>
+                                <option value="Personal Académico">Personal Académico</option>
+                                <option value="Personal No Académico / Administrativo">Personal No Académico / Administrativo</option>
+                                <option value="Funcionariado / Autoridad">Funcionariado / Autoridad</option>
+                                <option value="Persona Externa">Persona Externa</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-slate-700 mb-1.5">Unidad Académica o Dependencia BUAP</label>
+                        <input type="text" id="rep-unit" placeholder="Ej. Facultad de Derecho, Preparatoria Benito Juárez, Complejo Regional..." class="w-full p-3 rounded-xl border border-slate-300 text-sm focus:border-buap-cyan outline-none">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-slate-700 mb-1.5">¿Dónde ocurrieron los hechos?</label>
+                        <div class="grid grid-cols-2 gap-2 text-xs">
+                            <label class="flex items-center gap-2 p-2.5 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50">
+                                <input type="checkbox" name="place" value="Dentro de instalaciones BUAP" class="accent-buap-navy"> Instalaciones BUAP
+                            </label>
+                            <label class="flex items-center gap-2 p-2.5 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50">
+                                <input type="checkbox" name="place" value="Fuera de instalaciones BUAP" class="accent-buap-navy"> Fuera de instalaciones
+                            </label>
+                            <label class="flex items-center gap-2 p-2.5 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50">
+                                <input type="checkbox" name="place" value="Redes sociales / Mensajería" class="accent-buap-navy"> Redes / WhatsApp
+                            </label>
+                            <label class="flex items-center gap-2 p-2.5 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50">
+                                <input type="checkbox" name="place" value="Plataformas institucionales / Correo" class="accent-buap-navy"> Correo / Plataforma BUAP
+                            </label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-slate-700 mb-1.5">Atención requerida (Anexo 3, Apartado D)</label>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+                            <label class="flex items-center gap-2 p-2.5 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50">
+                                <input type="checkbox" name="support" value="Psicológica" checked class="accent-buap-navy"> Psicológica
+                            </label>
+                            <label class="flex items-center gap-2 p-2.5 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50">
+                                <input type="checkbox" name="support" value="Legal" checked class="accent-buap-navy"> Legal
+                            </label>
+                            <label class="flex items-center gap-2 p-2.5 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50">
+                                <input type="checkbox" name="support" value="Académica" class="accent-buap-navy"> Académica
+                            </label>
+                            <label class="flex items-center gap-2 p-2.5 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50">
+                                <input type="checkbox" name="support" value="Administrativa" class="accent-buap-navy"> Administrativa
+                            </label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-slate-700 mb-1.5">Narración cronológica de los hechos *</label>
+                        <textarea id="rep-narrative" rows="4" placeholder="Describe qué ocurrió, fecha aproximada, hora, lugar y quiénes estuvieron involucrados. Recuerda: se admite toda queja aunque aún no cuentes con pruebas físicas." class="w-full p-3 rounded-xl border border-slate-300 text-sm focus:border-buap-cyan outline-none"></textarea>
+                    </div>
+
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        <button type="submit" class="bg-buap-navy hover:bg-buap-dark text-white font-bold px-6 py-3 rounded-xl text-sm transition shadow-sm cursor-pointer flex items-center gap-2">
+                            <i class="fa-solid fa-file-lines"></i> Generar Guía de Reporte
+                        </button>
+                        <button type="button" onclick="clearReportForm()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold px-4 py-3 rounded-xl text-sm transition cursor-pointer">
+                            Limpiar Datos
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Vista Previa / Resultado Confidencial -->
+                <div class="lg:col-span-5 flex flex-col justify-between bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-200">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-bold text-buap-navy text-lg">Resumen Estructurado</h3>
+                            <span class="text-xs bg-emerald-100 text-emerald-800 font-bold px-2.5 py-1 rounded-full">
+                                <i class="fa-solid fa-shield-check mr-1"></i> Privado en tu dispositivo
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-500 mb-4">
+                            Una vez generado tu borrador, puedes copiarlo para pegarlo en el portal oficial de denuncias en línea o llevarlo impreso a tu cita.
+                        </p>
+                        <div id="generated-summary" class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs text-slate-700 font-mono whitespace-pre-wrap min-h-[220px] leading-relaxed">
+Completa el formulario de la izquierda y presiona "Generar Guía de Reporte" para estructurar tu ficha conforme al Anexo 3 del Protocolo BUAP.
+                        </div>
+                    </div>
+
+                    <div class="mt-5 space-y-2.5">
+                        <button id="copy-summary-btn" onclick="copySummary()" class="w-full bg-buap-cyan hover:bg-sky-400 text-buap-dark font-bold py-3 rounded-xl text-sm transition flex items-center justify-center gap-2 cursor-pointer">
+                            <i class="fa-regular fa-copy"></i> Copiar Borrador al Portapapeles
+                        </button>
+                        <a href="https://aplicaciones.buap.mx/denuncias-defensoria/" target="_blank" rel="noopener noreferrer" class="w-full bg-slate-800 hover:bg-slate-900 text-white font-semibold py-3 rounded-xl text-sm transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> Ir al Portal Oficial de Denuncias BUAP
+                        </a>
+                        <p id="copy-feedback" class="hidden text-center text-xs font-bold text-emerald-600 pt-1">
+                            ¡Texto copiado correctamente! Puedes pegarlo en tu correo o formulario oficial.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 6: Directorio Oficial Completo BUAP -->
+    <section id="directorio" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+            <span class="text-xs font-bold uppercase tracking-widest text-buap-navy bg-buap-light px-3 py-1 rounded-full">Capítulo IV del Protocolo</span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-buap-navy">Directorio Oficial de Atención y Denuncia</h2>
+            <p class="text-slate-600 text-sm sm:text-base">
+                Todas las instancias centrales se encuentran ubicadas en la <strong>Torre de Gestión Académica y Servicios Administrativos</strong> (Av. San Claudio s/n, Ciudad Universitaria, Puebla). Conmutador general BUAP: <strong>2222 29 55 00</strong>.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- 1. Dirección Institucional de Igualdad de Género (DIIGE) -->
+            <div class="bg-white rounded-2xl p-6 sm:p-7 shadow-sm border border-slate-200 hover:shadow-md transition flex flex-col justify-between">
+                <div class="space-y-4">
+                    <div class="flex items-start justify-between gap-3">
+                        <div>
+                            <span class="text-xs font-bold text-buap-purple bg-buap-purpleLight px-2.5 py-1 rounded-full">Orientación y Primer Contacto</span>
+                            <h3 class="text-xl font-bold text-buap-navy mt-2">Dirección Institucional de Igualdad de Género (DIIGE)</h3>
+                        </div>
+                        <div class="w-11 h-11 rounded-xl bg-buap-light text-buap-navy flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-venus-mars text-lg"></i>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-600">
+                        Escucha, orienta, brinda primeros auxilios psicológicos y canaliza. Coordina las Unidades de Género en todas las unidades académicas.
+                    </p>
+                    <ul class="text-sm text-slate-700 space-y-2 border-t border-slate-100 pt-3">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-location-dot text-buap-cyan mt-1"></i>
+                            <span><strong>Ubicación:</strong> Torre de Gestión Académica y Servicios Administrativos, <strong>Piso 7</strong>, Ciudad Universitaria.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-phone text-buap-cyan mt-1"></i>
+                            <span>
+                                <strong>Tel. 2222 29 55 00:</strong><br>
+                                • Atención Salud Emocional: <strong>Ext. 4771</strong><br>
+                                • Prevención y Atención Violencia: <strong>Ext. 4767</strong><br>
+                                • Recepción: <strong>Ext. 4660</strong>
+                            </span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-envelope text-buap-cyan"></i>
+                            <a href="mailto:direccion.igualdadgenero@correo.buap.mx" class="text-buap-navy hover:underline break-all font-medium">direccion.igualdadgenero@correo.buap.mx</a>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-regular fa-clock text-buap-cyan"></i>
+                            <span><strong>Horario:</strong> Lunes a viernes de 09:00 a 17:00 hrs.</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100">
+                    <a href="https://diige.buap.mx" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-buap-navy hover:bg-buap-dark text-white font-semibold py-2.5 px-4 rounded-xl text-sm transition">
+                        Visitar sitio oficial diige.buap.mx <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 2. Dirección de Acompañamiento Universitario (DAU) -->
+            <div class="bg-white rounded-2xl p-6 sm:p-7 shadow-sm border border-slate-200 hover:shadow-md transition flex flex-col justify-between">
+                <div class="space-y-4">
+                    <div class="flex items-start justify-between gap-3">
+                        <div>
+                            <span class="text-xs font-bold text-teal-800 bg-teal-100 px-2.5 py-1 rounded-full">Bienestar Emocional y Crisis</span>
+                            <h3 class="text-xl font-bold text-buap-navy mt-2">Dirección de Acompañamiento Universitario (DAU)</h3>
+                        </div>
+                        <div class="w-11 h-11 rounded-xl bg-buap-light text-buap-navy flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-hand-holding-heart text-lg"></i>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-600">
+                        Brinda primeros auxilios psicológicos, atención en crisis emocional los 7 días de la semana y acompañamiento integral al estudiantado.
+                    </p>
+                    <ul class="text-sm text-slate-700 space-y-2 border-t border-slate-100 pt-3">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-location-dot text-buap-cyan mt-1"></i>
+                            <span><strong>Ubicación:</strong> Torre de Gestión Académica y Servicios Administrativos, <strong>Piso 2</strong>, Ciudad Universitaria.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-phone-volume text-red-600 mt-1"></i>
+                            <span>
+                                <strong>Línea Crisis Emocional:</strong> <a href="tel:2223448905" class="font-bold text-red-700 hover:underline">2223 44 89 05</a> (Lun-Dom 09:00 a 21:00 hrs)<br>
+                                <strong>Bienestar Emocional:</strong> 2222 29 55 00 <strong>Ext. 5954</strong>
+                            </span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-envelope text-buap-cyan"></i>
+                            <a href="mailto:dau.contigo@correo.buap.mx" class="text-buap-navy hover:underline break-all font-medium">dau.contigo@correo.buap.mx</a>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-regular fa-clock text-buap-cyan"></i>
+                            <span><strong>Oficinas:</strong> Lunes a viernes de 09:00 a 17:00 hrs.</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100">
+                    <a href="https://dau.buap.mx" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-buap-navy hover:bg-buap-dark text-white font-semibold py-2.5 px-4 rounded-xl text-sm transition">
+                        Visitar sitio oficial dau.buap.mx <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 3. Oficina de la Abogada General (OAG) -->
+            <div class="bg-white rounded-2xl p-6 sm:p-7 shadow-sm border-2 border-buap-navy/20 hover:shadow-md transition flex flex-col justify-between">
+                <div class="space-y-4">
+                    <div class="flex items-start justify-between gap-3">
+                        <div>
+                            <span class="text-xs font-bold text-white bg-buap-navy px-2.5 py-1 rounded-full">Autoridad Resolutora y Sancionadora</span>
+                            <h3 class="text-xl font-bold text-buap-navy mt-2">Oficina de la o el Abogado General (OAG)</h3>
+                        </div>
+                        <div class="w-11 h-11 rounded-xl bg-buap-navy text-buap-cyan flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-gavel text-lg"></i>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-600">
+                        <strong>Única autoridad competente</strong> para recibir, investigar, dictar medidas de protección y sancionar quejas o denuncias formales de <strong>violencia de género</strong> en la BUAP.
+                    </p>
+                    <ul class="text-sm text-slate-700 space-y-2 border-t border-slate-100 pt-3">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-location-dot text-buap-cyan mt-1"></i>
+                            <span><strong>Ubicación:</strong> Torre de Gestión Académica y Servicios Administrativos, <strong>Piso 15</strong>, Ciudad Universitaria.</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-phone text-buap-cyan"></i>
+                            <span><strong>Teléfono:</strong> 2222 29 55 00 <strong>Ext. 3059</strong></span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-envelope text-buap-cyan"></i>
+                            <a href="mailto:abogada.general@correo.buap.mx" class="text-buap-navy hover:underline break-all font-medium">abogada.general@correo.buap.mx</a>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-regular fa-clock text-buap-cyan"></i>
+                            <span><strong>Horario:</strong> Lunes a viernes de 09:00 a 18:00 hrs.</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100">
+                    <a href="mailto:abogada.general@correo.buap.mx?subject=Solicitud%20de%20Atenci%C3%B3n%20-%20Protocolo%20de%20G%C3%A9nero%20BUAP" class="w-full inline-flex items-center justify-center gap-2 bg-buap-cyan hover:bg-sky-400 text-buap-dark font-bold py-2.5 px-4 rounded-xl text-sm transition">
+                        <i class="fa-solid fa-envelope-open-text"></i> Contactar a la Oficina de la Abogada General
+                    </a>
+                </div>
+            </div>
+
+            <!-- 4. Defensoría de los Derechos Universitarios (DDU) -->
+            <div class="bg-white rounded-2xl p-6 sm:p-7 shadow-sm border border-slate-200 hover:shadow-md transition flex flex-col justify-between">
+                <div class="space-y-4">
+                    <div class="flex items-start justify-between gap-3">
+                        <div>
+                            <span class="text-xs font-bold text-sky-900 bg-sky-100 px-2.5 py-1 rounded-full">Instancia Autónoma de Derechos</span>
+                            <h3 class="text-xl font-bold text-buap-navy mt-2">Defensoría de los Derechos Universitarios (DDU)</h3>
+                        </div>
+                        <div class="w-11 h-11 rounded-xl bg-buap-light text-buap-navy flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-scale-unbalanced text-lg"></i>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-600">
+                        Conoce, investiga y emite recomendaciones respecto a violaciones a derechos humanos y universitarios, así como actos de discriminación por razón de género.
+                    </p>
+                    <ul class="text-sm text-slate-700 space-y-2 border-t border-slate-100 pt-3">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-location-dot text-buap-cyan mt-1"></i>
+                            <span><strong>Ubicación:</strong> Torre de Gestión Académica y Servicios Administrativos, <strong>Piso 7</strong>, Ciudad Universitaria.</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-phone text-buap-cyan"></i>
+                            <span><strong>Teléfono:</strong> 2222 29 55 00 <strong>Ext. 5196</strong></span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-envelope text-buap-cyan"></i>
+                            <a href="mailto:derechos.universitarios@correo.buap.mx" class="text-buap-navy hover:underline break-all font-medium">derechos.universitarios@correo.buap.mx</a>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-regular fa-clock text-buap-cyan"></i>
+                            <span><strong>Horario:</strong> Lunes a viernes de 09:00 a 17:00 hrs.</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <a href="http://www.defensoria.buap.mx" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-buap-navy font-semibold py-2.5 px-3 rounded-xl text-xs sm:text-sm transition">
+                        defensoria.buap.mx <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                    </a>
+                    <a href="https://aplicaciones.buap.mx/denuncias-defensoria/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 bg-buap-navy hover:bg-buap-dark text-white font-semibold py-2.5 px-3 rounded-xl text-xs sm:text-sm transition">
+                        Denuncia en Línea <i class="fa-solid fa-file-pen text-xs"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal de Catálogo de Sanciones (Capítulo VIII, Apartado 3) -->
+    <div id="sanctions-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl animate-fade-in max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-4 mb-5">
+                <div>
+                    <span class="text-xs font-bold uppercase text-buap-cyan">Capítulo VIII, Numeral 3</span>
+                    <h3 class="text-xl font-extrabold text-buap-navy">Sanciones Aplicables en la BUAP</h3>
+                </div>
+                <button onclick="toggleSanctionsModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <p class="text-sm text-slate-600 mb-5">
+                Previa investigación y respetando el debido proceso, la <strong>Oficina de la o el Abogado General</strong> podrá imponer las siguientes sanciones:
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                    <h4 class="font-bold text-buap-navy mb-2.5 flex items-center gap-2">
+                        <i class="fa-solid fa-user-graduate text-buap-cyan"></i> Al Alumnado
+                    </h4>
+                    <ol class="list-decimal list-inside text-sm text-slate-700 space-y-1.5">
+                        <li>Amonestación verbal</li>
+                        <li>Amonestación por escrito</li>
+                        <li>Suspensión de los derechos escolares</li>
+                        <li class="font-bold text-red-700">Expulsión definitiva de la Institución</li>
+                    </ol>
+                </div>
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                    <h4 class="font-bold text-buap-navy mb-2.5 flex items-center gap-2">
+                        <i class="fa-solid fa-user-tie text-buap-cyan"></i> Personal y Autoridades
+                    </h4>
+                    <ol class="list-decimal list-inside text-sm text-slate-700 space-y-1.5">
+                        <li>Amonestación verbal</li>
+                        <li>Amonestación por escrito</li>
+                        <li>Suspensión temporal en derechos laborales</li>
+                        <li class="font-bold text-red-700">Remoción y, en su caso, rescisión laboral</li>
+                    </ol>
+                </div>
+            </div>
+            <p class="text-xs text-slate-500 bg-buap-light p-3.5 rounded-xl mb-5">
+                Adicionalmente, la <strong>Defensoría de los Derechos Universitarios (DDU)</strong> podrá emitir recomendaciones públicas o institucionales a las autoridades y personas responsables.
+            </p>
+            <div class="text-right">
+                <button onclick="toggleSanctionsModal()" class="bg-buap-navy text-white font-semibold px-5 py-2.5 rounded-xl text-sm hover:bg-buap-dark transition cursor-pointer">
+                    Entendido
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pie de Página Institucional -->
+    <footer class="bg-buap-dark text-slate-300 py-12 border-t border-buap-cyan/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-white/10">
+                <div class="space-y-3">
+                    <div class="flex items-center gap-2">
+                        <span class="text-white font-extrabold text-xl">BUAP</span>
+                        <span class="text-xs bg-buap-cyan text-buap-dark font-bold px-2 py-0.5 rounded-full">Cultura de Paz</span>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Benemérita Universidad Autónoma de Puebla.<br>
+                        "Pensar bien, para vivir mejor"<br>
+                        Campaña digital informativa basada en el Acuerdo publicado en la <em>Gaceta Universidad BUAP</em>, Año 43, No. 290 (Marzo 2024).
+                    </p>
+                </div>
+
+                <div class="space-y-2 text-xs">
+                    <h4 class="text-white font-bold uppercase tracking-wider mb-3">Portales Institucionales</h4>
+                    <ul class="space-y-2">
+                        <li><a href="https://www.buap.mx" target="_blank" rel="noopener noreferrer" class="hover:text-buap-cyan transition">Portal Principal BUAP (buap.mx)</a></li>
+                        <li><a href="https://diige.buap.mx" target="_blank" rel="noopener noreferrer" class="hover:text-buap-cyan transition">Dirección Institucional de Igualdad de Género (diige.buap.mx)</a></li>
+                        <li><a href="https://dau.buap.mx" target="_blank" rel="noopener noreferrer" class="hover:text-buap-cyan transition">Dirección de Acompañamiento Universitario (dau.buap.mx)</a></li>
+                        <li><a href="http://www.defensoria.buap.mx" target="_blank" rel="noopener noreferrer" class="hover:text-buap-cyan transition">Defensoría de los Derechos Universitarios (defensoria.buap.mx)</a></li>
+                    </ul>
+                </div>
+
+                <div class="space-y-2 text-xs">
+                    <h4 class="text-white font-bold uppercase tracking-wider mb-3">Protección de Datos</h4>
+                    <p class="text-slate-400 leading-relaxed">
+                        Todos los datos personales recabados en procedimientos oficiales son estrictamente confidenciales conforme a la Ley de Protección de Datos Personales en Posesión de Sujetos Obligados del Estado de Puebla (LPDPEP).
+                    </p>
+                </div>
+            </div>
+            <div class="pt-6 text-center text-xs text-slate-500">
+                © 2024-2026 Estrategia Digital de Difusión Universitaria • Espacios Seguros y Libres de Violencia en la BUAP.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lógica Interactiva en JavaScript -->
+    <script>
+        // 1. Base de datos de Conductas y Modalidades según el Capítulo III y Anexos (Gaceta BUAP No. 290)
+        const conductsData = [
+            {
+                id: 1,
+                category: 'verbal',
+                badge: 'Comportamiento Verbal',
+                title: 'Chantaje sexual o condicionamiento',
+                description: 'Insinuaciones, invitaciones o propuestas con intención sexual no recíprocas para otorgar calificaciones, ascensos, incrementos salariales, dispensa de tareas o evitar reprobación o despidos.',
+                tag: 'Hostigamiento / Acoso',
+                isNew2024: false
+            },
+            {
+                id: 2,
+                category: 'verbal',
+                badge: 'Comportamiento Verbal',
+                title: 'Burlas, chistes sexistas, racistas u homofóbicos',
+                description: 'Emitir comentarios, apodos, silbidos, piropos no consentidos o burlas sobre la anatomía, apariencia física, vida privada, orientación sexual, identidad de género, etnia o discapacidad.',
+                tag: 'Discriminación / Violencia Verbal',
+                isNew2024: false
+            },
+            {
+                id: 3,
+                category: 'verbal',
+                badge: 'Comportamiento Verbal',
+                title: 'Humillación y demérito por asimetría de poder',
+                description: 'Insultos públicos o privados sobre el desempeño laboral o académico cuestionando la inteligencia o vida sexual, así como celos patológicos o indagar sin consenso sobre la sexualidad.',
+                tag: 'Abuso de Jerarquía',
+                isNew2024: false
+            },
+            {
+                id: 4,
+                category: 'no-verbal',
+                badge: 'Comportamiento No Verbal',
+                title: 'Ademanes lascivos y exhibición de material sexual',
+                description: 'Gestos o movimientos de connotación sexual no consentidos, exhibición de genitales o mostrar pornografía e imágenes sexuales explícitas en medios impresos o digitales.',
+                tag: 'Acoso Sexual',
+                isNew2024: false
+            },
+            {
+                id: 5,
+                category: 'no-verbal',
+                badge: 'Comportamiento No Verbal',
+                title: 'Represalias y favoritismo injustificado',
+                description: 'Conductas intimidatorias hacia quienes rechazan intereses afectivo-sexuales, o condicionar trámites y servicios universitarios a cambio de citas o favores.',
+                tag: 'Abuso de Autoridad',
+                isNew2024: false
+            },
+            {
+                id: 6,
+                category: 'fisica',
+                badge: 'Comportamiento Físico',
+                title: 'Contacto físico indeseado y persecución',
+                description: 'Rozar, tocar, manosear, abrazar o besar forzando a la persona; jalonear, empujar, seguir o espiar (especialmente en sanitarios o vestidores) y observar de forma lasciva o intimidante.',
+                tag: 'Violencia Física / Sexual',
+                isNew2024: false
+            },
+            {
+                id: 7,
+                category: 'fisica',
+                badge: 'Comportamiento Físico',
+                title: 'Sumisión química o uso de sustancias',
+                description: 'Utilizar sustancias que tengan por efecto que la persona afectada pierda conciencia de sus actos y propicien algún tipo de daño físico, psicológico o sexual.',
+                tag: 'Delito / Riesgo Grave',
+                isNew2024: false
+            },
+            {
+                id: 8,
+                category: 'digital',
+                badge: 'Comportamiento Digital',
+                title: 'Ciberacoso y difusión de contenido íntimo',
+                description: 'Tomar, difundir o amenazar con publicar fotografías, audios o videos sexuales sin consentimiento; enviar imágenes lascivas no solicitadas o realizar llamadas y mensajes persistentes.',
+                tag: 'Violencia Digital',
+                isNew2024: false
+            },
+            {
+                id: 9,
+                category: 'digital',
+                badge: 'Comportamiento Digital',
+                title: 'Doxxing y linchamiento digital',
+                description: 'Difundir datos personales (nombre, adscripción, ubicación, fotos o páginas familiares) sin consentimiento en redes sociales o plataformas institucionales para desacreditar, exhibir o humillar.',
+                tag: 'Violencia Digital',
+                isNew2024: false
+            },
+            {
+                id: 10,
+                category: 'modalidades',
+                badge: 'Nuevo Tipo • Actualización 2024',
+                title: 'Violencia Ácida',
+                description: 'Cualquier agresión física que utilice ácido, sustancias corrosivas, químicas o inflamables con el objetivo de causar daño físico permanente, desfiguración o lesión grave a la dignidad e integridad.',
+                tag: 'Tipo de Violencia 2024',
+                isNew2024: true
+            },
+            {
+                id: 11,
+                category: 'modalidades',
+                badge: 'Nuevo Tipo • Actualización 2024',
+                title: 'Violencia Vicaria (por interpósita persona)',
+                description: 'Actos u omisiones ejercidos contra hijas, hijos, familiares o personas significativas de la víctima con el propósito de causarle un daño psicológico, emocional o patrimonial severo.',
+                tag: 'Tipo de Violencia 2024',
+                isNew2024: true
+            },
+            {
+                id: 12,
+                category: 'modalidades',
+                badge: 'Modalidad • Actualización 2024',
+                title: 'Violencia Mediática',
+                description: 'Producción o difusión a través de cualquier medio de comunicación de contenidos que promuevan estereotipos sexistas, apología de la violencia o discursos de odio contra mujeres y niñas.',
+                tag: 'Modalidad 2024',
+                isNew2024: true
+            },
+            {
+                id: 13,
+                category: 'modalidades',
+                badge: 'Modalidad Universitaria',
+                title: 'Violencia Docente y en el Noviazgo',
+                description: 'Abuso de poder en la relación enseñanza-aprendizaje que daña la autoestima o trayectoria escolar; así como agresiones físicas, emocionales o de control en relaciones afectivas dentro o fuera del campus.',
+                tag: 'Modalidad 2024',
+                isNew2024: true
+            }
+        ];
+
+        let currentFilter = 'all';
+        let currentSearch = '';
+
+        // Renderizado de tarjetas del Identificador
+        function renderConducts() {
+            const grid = document.getElementById('conducts-grid');
+            const noResults = document.getElementById('no-results');
+            
+            const filtered = conductsData.filter(item => {
+                const matchesCategory = currentFilter === 'all' || item.category === currentFilter;
+                const searchLower = currentSearch.toLowerCase().trim();
+                const matchesSearch = !searchLower || 
+                    item.title.toLowerCase().includes(searchLower) ||
+                    item.description.toLowerCase().includes(searchLower) ||
+                    item.badge.toLowerCase().includes(searchLower) ||
+                    item.tag.toLowerCase().includes(searchLower);
+                return matchesCategory && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                noResults.classList.remove('hidden');
+                return;
+            }
+
+            noResults.classList.add('hidden');
+            grid.innerHTML = filtered.map(item => `
+                <article class="bg-white rounded-2xl p-6 border ${item.isNew2024 ? 'border-buap-purple/40 ring-1 ring-buap-purple/10' : 'border-slate-200'} shadow-sm hover:shadow-md transition flex flex-col justify-between animate-fade-in">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-full ${item.isNew2024 ? 'bg-buap-purpleLight text-buap-purple' : 'bg-buap-light text-buap-navy'}">
+                                ${item.badge}
+                            </span>
+                            ${item.isNew2024 ? '<span class="text-[11px] font-extrabold uppercase text-buap-purple">2024</span>' : ''}
+                        </div>
+                        <h3 class="text-lg font-bold text-buap-navy mb-2 leading-snug">${item.title}</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">${item.description}</p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                        <span class="font-semibold text-slate-500"><i class="fa-solid fa-tag text-buap-cyan mr-1"></i> ${item.tag}</span>
+                        <a href="#simulador" class="font-bold text-buap-navy hover:text-buap-cyan transition">¿Qué hacer? →</a>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // Eventos de Filtro y Búsqueda
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('active', 'bg-buap-navy', 'text-white');
+                    b.classList.add('bg-slate-100', 'text-slate-700');
+                });
+                btn.classList.add('active', 'bg-buap-navy', 'text-white');
+                btn.classList.remove('bg-slate-100', 'text-slate-700');
+                currentFilter = btn.dataset.filter;
+                renderConducts();
+            });
+        });
+
+        document.getElementById('conduct-search').addEventListener('input', (e) => {
+            currentSearch = e.target.value;
+            renderConducts();
+        });
+
+        function resetFilters() {
+            currentFilter = 'all';
+            currentSearch = '';
+            document.getElementById('conduct-search').value = '';
+            document.querySelectorAll('.filter-btn').forEach((b, idx) => {
+                if (idx === 0) {
+                    b.classList.add('active', 'bg-buap-navy', 'text-white');
+                    b.classList.remove('bg-slate-100', 'text-slate-700');
+                } else {
+                    b.classList.remove('active', 'bg-buap-navy', 'text-white');
+                    b.classList.add('bg-slate-100', 'text-slate-700');
+                }
+            });
+            renderConducts();
+        }
+
+        // 2. Simulador Interactivo de Orientación Rápida
+        const simulatorState = {
+            step: 1,
+            role: '',
+            urgency: '',
+            need: ''
+        };
+
+        function renderSimulator() {
+            const box = document.getElementById('simulator-box');
+            
+            if (simulatorState.step === 1) {
+                box.innerHTML = `
+                    <div class="space-y-4 animate-fade-in">
+                        <div class="flex items-center gap-2 text-xs font-bold text-buap-cyan uppercase">
+                            <span>Paso 1 de 3</span> • <span>Situación</span>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-bold text-buap-navy">¿Cuál es tu situación actual respecto al incidente?</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                            <button onclick="selectSimOption('role', 'victima', 2)" class="p-4 text-left rounded-xl border-2 border-slate-200 hover:border-buap-cyan hover:bg-buap-light/40 transition cursor-pointer">
+                                <div class="font-bold text-buap-navy mb-1"><i class="fa-solid fa-user-shield text-buap-cyan mr-2"></i>Vivo o viví la situación directamente</div>
+                                <p class="text-xs text-slate-600">Soy estudiante, docente, trabajadora o visitante afectada/o.</p>
+                            </button>
+                            <button onclick="selectSimOption('role', 'testigo', 2)" class="p-4 text-left rounded-xl border-2 border-slate-200 hover:border-buap-cyan hover:bg-buap-light/40 transition cursor-pointer">
+                                <div class="font-bold text-buap-navy mb-1"><i class="fa-solid fa-users text-buap-cyan mr-2"></i>Presencié o conozco los hechos</div>
+                                <p class="text-xs text-slate-600">Quiero apoyar a una compañera/o o reportar como persona conocedora.</p>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            } else if (simulatorState.step === 2) {
+                box.innerHTML = `
+                    <div class="space-y-4 animate-fade-in">
+                        <div class="flex items-center gap-2 text-xs font-bold text-buap-cyan uppercase">
+                            <span>Paso 2 de 3</span> • <span>Nivel de Riesgo</span>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-bold text-buap-navy">¿Existe riesgo físico inmediato o crisis emocional en este momento?</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                            <button onclick="selectSimOption('urgency', 'alta', 3)" class="p-4 text-left rounded-xl border-2 border-red-200 bg-red-50/50 hover:border-red-500 transition cursor-pointer">
+                                <div class="font-bold text-red-700 mb-1"><i class="fa-solid fa-triangle-exclamation mr-2"></i>Sí, hay emergencia o crisis emocional</div>
+                                <p class="text-xs text-slate-600">Necesito contención psicológica urgente o resguardo de seguridad en campus.</p>
+                            </button>
+                            <button onclick="selectSimOption('urgency', 'normal', 3)" class="p-4 text-left rounded-xl border-2 border-slate-200 hover:border-buap-cyan hover:bg-buap-light/40 transition cursor-pointer">
+                                <div class="font-bold text-buap-navy mb-1"><i class="fa-solid fa-clock text-buap-cyan mr-2"></i>No hay peligro físico inmediato</div>
+                                <p class="text-xs text-slate-600">Deseo orientación jurídica, acompañamiento o iniciar una queja/denuncia formal.</p>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            } else if (simulatorState.step === 3) {
+                box.innerHTML = `
+                    <div class="space-y-4 animate-fade-in">
+                        <div class="flex items-center gap-2 text-xs font-bold text-buap-cyan uppercase">
+                            <span>Paso 3 de 3</span> • <span>Acción Deseada</span>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-bold text-buap-navy">¿Qué tipo de atención priorizas en este momento?</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                            <button onclick="selectSimOption('need', 'orientacion', 4)" class="p-4 text-left rounded-xl border-2 border-slate-200 hover:border-buap-cyan hover:bg-buap-light/40 transition cursor-pointer">
+                                <div class="font-bold text-buap-navy text-sm mb-1">1. Escucha y Orientación</div>
+                                <p class="text-xs text-slate-600">Hablar con alguien antes de decidir si presento queja formal.</p>
+                            </button>
+                            <button onclick="selectSimOption('need', 'denuncia_genero', 4)" class="p-4 text-left rounded-xl border-2 border-slate-200 hover:border-buap-cyan hover:bg-buap-light/40 transition cursor-pointer">
+                                <div class="font-bold text-buap-navy text-sm mb-1">2. Denunciar Violencia de Género</div>
+                                <p class="text-xs text-slate-600">Iniciar investigación formal y medidas de protección.</p>
+                            </button>
+                            <button onclick="selectSimOption('need', 'derechos', 4)" class="p-4 text-left rounded-xl border-2 border-slate-200 hover:border-buap-cyan hover:bg-buap-light/40 transition cursor-pointer">
+                                <div class="font-bold text-buap-navy text-sm mb-1">3. Discriminación / Derechos</div>
+                                <p class="text-xs text-slate-600">Reportar trato desigual o vulneración de derechos universitarios.</p>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            } else if (simulatorState.step === 4) {
+                let recommendationHTML = '';
+
+                if (simulatorState.urgency === 'alta') {
+                    recommendationHTML += `
+                        <div class="bg-red-50 border-l-4 border-red-600 p-4 rounded-r-xl mb-4">
+                            <h4 class="font-bold text-red-800 text-sm mb-1"><i class="fa-solid fa-phone-volume mr-1"></i> Atención Prioritaria Inmediata</h4>
+                            <p class="text-xs text-red-700">
+                                • <strong>Crisis Emocional DAU:</strong> Llama al <a href="tel:2223448905" class="underline font-bold">2223 44 89 05</a> (Lunes a domingo, 09:00 a 21:00 hrs).<br>
+                                • <strong>Seguridad en Campus (DASU):</strong> Solicita acompañamiento inmediato dentro de instalaciones universitarias.<br>
+                                • <strong>Salud Emocional DIIGE:</strong> 2222 29 55 00 Ext. 4771.
+                            </p>
+                        </div>
+                    `;
+                }
+
+                if (simulatorState.need === 'orientacion') {
+                    recommendationHTML += `
+                        <h4 class="font-bold text-buap-navy text-base mb-2">Ruta Recomendada: Primer Contacto y Acompañamiento</h4>
+                        <p class="text-sm text-slate-600 mb-3">
+                            Puedes acudir sin cita previa a la <strong>Unidad de Género (UG)</strong> de tu Facultad/Preparatoria o a la <strong>DIIGE</strong> (Torre de Gestión Académica, Piso 7, Ext. 4767). Allí te escucharán sin juzgar y te explicarán tus opciones.
+                        </p>
+                    `;
+                } else if (simulatorState.need === 'denuncia_genero') {
+                    recommendationHTML += `
+                        <h4 class="font-bold text-buap-navy text-base mb-2">Ruta Recomendada: Queja Formal ante la Oficina de la Abogada General (OAG)</h4>
+                        <p class="text-sm text-slate-600 mb-3">
+                            Conforme al Capítulo IV, la <strong>OAG</strong> (Torre de Gestión Académica, Piso 15, Ext. 3059, <code>abogada.general@correo.buap.mx</code>) es la única autoridad competente para investigar y sancionar violencia de género, dictar medidas de protección urgentes y resolver en <strong>30 días hábiles</strong>.
+                        </p>
+                    `;
+                } else {
+                    recommendationHTML += `
+                        <h4 class="font-bold text-buap-navy text-base mb-2">Ruta Recomendada: Defensoría de los Derechos Universitarios (DDU)</h4>
+                        <p class="text-sm text-slate-600 mb-3">
+                            La <strong>DDU</strong> (Torre de Gestión Académica, Piso 7, Ext. 5196) recibe quejas presenciales o en línea para investigar actos de discriminación y emitir recomendaciones institucionales.
+                        </p>
+                    `;
+                }
+
+                if (simulatorState.role === 'testigo') {
+                    recommendationHTML += `
+                        <div class="bg-buap-light p-3.5 rounded-xl text-xs text-buap-navy mt-3">
+                            <strong>Nota para personas conocedoras de los hechos:</strong> Puedes informar los hechos ante la OAG, DDU o la Persona Orientadora de tu Unidad de Género. Para dar continuidad al procedimiento sancionador, se requerirá posteriormente la ratificación y consentimiento de la víctima (Capítulo V, inciso a).
+                        </div>
+                    `;
+                }
+
+                box.innerHTML = `
+                    <div class="animate-fade-in space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-extrabold uppercase text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">Plan de Acción Sugerido</span>
+                            <button onclick="resetSimulator()" class="text-xs font-bold text-buap-navy hover:underline cursor-pointer">Volver a empezar</button>
+                        </div>
+                        ${recommendationHTML}
+                        <div class="pt-3 flex flex-wrap gap-3">
+                            <a href="#pre-orientacion" class="bg-buap-navy hover:bg-buap-dark text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition">
+                                Preparar mi Narrativa (Anexo 3)
+                            </a>
+                            <a href="https://aplicaciones.buap.mx/denuncias-defensoria/" target="_blank" rel="noopener noreferrer" class="bg-buap-cyan hover:bg-sky-400 text-buap-dark text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition">
+                                Portal Denuncias en Línea
+                            </a>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function selectSimOption(key, value, nextStep) {
+            simulatorState[key] = value;
+            simulatorState.step = nextStep;
+            renderSimulator();
+        }
+
+        function resetSimulator() {
+            simulatorState.step = 1;
+            simulatorState.role = '';
+            simulatorState.urgency = '';
+            simulatorState.need = '';
+            renderSimulator();
+        }
+
+        // 3. Generador Confidencial de Narrativa (Anexo 3)
+        document.getElementById('pre-report-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const role = document.getElementById('rep-role').value;
+            const sector = document.getElementById('rep-sector').value;
+            const unit = document.getElementById('rep-unit').value.trim() || 'No especificada';
+            const narrative = document.getElementById('rep-narrative').value.trim() || '[Espacio reservado para describir cronológicamente fecha, hora, lugar y hechos]';
+            
+            const places = Array.from(document.querySelectorAll('input[name="place"]:checked')).map(cb => cb.value);
+            const supports = Array.from(document.querySelectorAll('input[name="support"]:checked')).map(cb => cb.value);
+            
+            const today = new Date().toLocaleDateString('es-MX', { year: 'numeric', month: 'long', day: 'numeric' });
+
+            const summaryText = `BORRADOR DE ORIENTACIÓN - PROTOCOLO DE GÉNERO BUAP (ANEXO 3)
+Fecha de elaboración: ${today}
+------------------------------------------------------------
+1. CALIDAD DE QUIEN PRESENTA: ${role}
+2. SECTOR UNIVERSITARIO: ${sector}
+3. UNIDAD ACADÉMICA / DEPENDENCIA: ${unit}
+4. ÁMBITO DE OCURRENCIA: ${places.length ? places.join(', ') : 'Por definir'}
+5. ATENCIÓN SOLICITADA: ${supports.length ? supports.join(', ') : 'Orientación general'}
+------------------------------------------------------------
+6. NARRACIÓN DE LOS HECHOS:
+${narrative}
+------------------------------------------------------------
+CANALES OFICIALES PARA PRESENTACIÓN FORMAL:
+• Violencia de Género (OAG): abogada.general@correo.buap.mx | Torre de Gestión Piso 15 (Ext. 3059)
+• Derechos Universitarios / Discriminación (DDU): https://aplicaciones.buap.mx/denuncias-defensoria/ | Piso 7 (Ext. 5196)
+• Primer Contacto y Apoyo Emocional (DIIGE / DAU): Ext. 4767 / Crisis: 2223 44 89 05`;
+
+            document.getElementById('generated-summary').textContent = summaryText;
+        });
+
+        function clearReportForm() {
+            document.getElementById('pre-report-form').reset();
+            document.getElementById('generated-summary').textContent = 'Completa el formulario de la izquierda y presiona "Generar Guía de Reporte" para estructurar tu ficha conforme al Anexo 3 del Protocolo BUAP.';
+            document.getElementById('copy-feedback').classList.add('hidden');
+        }
+
+        function copySummary() {
+            const text = document.getElementById('generated-summary').textContent;
+            const tempTextArea = document.createElement('textarea');
+            tempTextArea.value = text;
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempTextArea);
+
+            const feedback = document.getElementById('copy-feedback');
+            feedback.classList.remove('hidden');
+            setTimeout(() => feedback.classList.add('hidden'), 4000);
+        }
+
+        // 4. Utilidades UI: Menú móvil, Modal de sanciones y Salida Rápida
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // Cerrar menú móvil al hacer clic en un enlace
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+
+        function toggleSanctionsModal() {
+            document.getElementById('sanctions-modal').classList.toggle('hidden');
+        }
+
+        function quickExit() {
+            window.location.replace('https://www.google.com.mx');
+        }
+
+        // Inicializar componentes al cargar la página
+        window.addEventListener('DOMContentLoaded', () => {
+            renderConducts();
+            renderSimulator();
+        });
+    </script>
+</body>
+</html>
